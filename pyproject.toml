@@ -13,17 +13,33 @@ classifiers = [
     "Operating System :: OS Independent",
     "Private :: Do Not Upload",
 ]
-# Runtime dependencies are added via `uv add <pkg>` so that uv writes
-# version bounds that actually resolve on the pinned Python.
-dependencies = []
+dependencies = [
+    "duckdb>=2.0.1",
+    "numpy>=2.5.5",
+    "polars>=2.2.0",
+    "pyarrow>=26.0.1",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "pyyaml>=6.0.4",
+    "typer>=0.29.3",
+]
 
 [project.urls]
 Repository = "https://github.com/Shiringaa3011/racing-strategy"
 
 # Optional dependency groups (PEP 735), managed by uv, never shipped with the package.
 [dependency-groups]
-dev = []
-notebooks = []
+dev = [
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.7",
+]
+notebooks = [
+    "jupyterlab>=4.6.7",
+    "matplotlib>=3.11.2",
+    "seaborn>=0.13.2",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -59,9 +75,6 @@ select = [
     "RUF",      # ruff-specific
     "NPY",      # numpy-specific
     "PD",       # pandas-vet
-]
-ignore = [
-    "PD901",    # `df` is a fine name in data code
 ]
 
 [tool.ruff.lint.per-file-ignores]
