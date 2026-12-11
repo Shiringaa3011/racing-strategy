@@ -221,3 +221,30 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# --- racing-strategy ---------------------------------------------------------
+# Local data: reproducible from data/manifest.yaml; only hand-curated reference is tracked
+data/raw/
+data/interim/
+data/processed/
+!data/reference/
+
+# Model artifacts, experiment tracking, reports
+artifacts/
+mlruns/
+*.parquet
+*.pkl
+*.joblib
+*.nc
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
