@@ -1,17 +1,96 @@
 [project]
 name = "racing-strategy"
 version = "0.1.0"
-description = "Add your description here"
+description = "F1 race strategy optimizer: data-driven race simulator with pit-stop and tyre strategy search."
 readme = "README.md"
-authors = [
-    { name = "Shiringaa3011", email = "siringaa3011@gmail.com" }
-]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Shiringaa3011" }]
 requires-python = ">=3.14"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+    "Private :: Do Not Upload",
+]
+# Runtime dependencies are added via `uv add <pkg>` so that uv writes
+# version bounds that actually resolve on the pinned Python.
 dependencies = []
 
-[project.scripts]
-racing-strategy = "racing_strategy:main"
+[project.urls]
+Repository = "https://github.com/Shiringaa3011/racing-strategy"
+
+# Optional dependency groups (PEP 735), managed by uv, never shipped with the package.
+[dependency-groups]
+dev = []
+notebooks = []
 
 [build-system]
-requires = ["uv_build>=0.13.14,<0.14.0"]
-build-backend = "uv_build"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/racing_strategy"]
+
+[tool.uv]
+# Install dev tools by default on `uv sync`; notebooks only on request.
+default-groups = ["dev"]
+
+# --------------------------------------------------------------------------- #
+# Ruff: linter + formatter
+# --------------------------------------------------------------------------- #
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["src", "tests"]
+extend-exclude = ["data", "artifacts"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "B",        # flake8-bugbear
+    "UP",       # pyupgrade
+    "N",        # pep8-naming
+    "SIM",      # flake8-simplify
+    "C4",       # flake8-comprehensions
+    "PTH",      # prefer pathlib
+    "RUF",      # ruff-specific
+    "NPY",      # numpy-specific
+    "PD",       # pandas-vet
+]
+ignore = [
+    "PD901",    # `df` is a fine name in data code
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B011"]
+"notebooks/**" = ["E402", "B018"]   # imports mid-notebook, bare expressions for display
+
+[tool.ruff.lint.isort]
+known-first-party = ["racing_strategy"]
+
+[tool.ruff.format]
+quote-style = "double"
+docstring-code-format = true
+
+# --------------------------------------------------------------------------- #
+# Pytest + coverage
+# --------------------------------------------------------------------------- #
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "-m", "not slow"]
+markers = [
+    "slow: needs downloaded real data or long runtime; run with `-m slow`",
+]
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+source = ["racing_strategy"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError"]
